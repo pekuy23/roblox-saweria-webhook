@@ -1,0 +1,4 @@
+
+name = "roblox-saweria-webhook"
+main = "server.js"
+compatibility_date = "2026-12-20"
