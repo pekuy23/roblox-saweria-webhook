@@ -1,4 +1,9 @@
 
+
 name = "roblox-saweria-webhook"
 main = "index.js"
 compatibility_date = "2026-12-20"
+
+[[kv_namespaces]]
+binding = "DONATIONS"
+id = "f3fa49469f8441d4a44927bc8fab873d"
