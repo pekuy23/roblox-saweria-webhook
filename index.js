@@ -1,23 +1,32 @@
-const express = require("express");
-const app = express();
 
-app.use(express.json());
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
 
-app.get("/", (req, res) => {
-    res.send("Roblox Saweria Webhook Aktif!");
-});
+    if (request.method === "GET" && url.pathname === "/") {
+      return new Response("Roblox Saweria Webhook Aktif!", {
+        headers: { "Content-Type": "text/plain" }
+      });
+    }
 
-app.post("/saweria", (req, res) => {
-    console.log("Donasi Saweria:", req.body);
+    if (request.method === "POST" && url.pathname === "/saweria") {
+      try {
+        const data = await request.json();
 
-    res.json({
-        success: true,
-        message: "Donasi diterima"
-    });
-});
+        console.log("Donasi Saweria:", data);
 
-const PORT = process.env.PORT || 3000;
+        return Response.json({
+          success: true,
+          message: "Donasi diterima"
+        });
+      } catch (error) {
+        return Response.json({
+          success: false,
+          message: "Data JSON tidak valid"
+        }, { status: 400 });
+      }
+    }
 
-app.listen(PORT, () => {
-    console.log("Webhook berjalan di port " + PORT);
-});
+    return new Response("Not Found", { status: 404 });
+  }
+};
