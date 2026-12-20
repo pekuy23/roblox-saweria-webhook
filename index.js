@@ -13,7 +13,13 @@ export default {
       try {
         const data = await request.json();
 
-        console.log("Donasi Saweria:", data);
+        const id = crypto.randomUUID();
+
+        await env.SAWERIA_DONATIONS.put(
+          id,
+          JSON.stringify(data),
+          { expirationTtl: 86400 }
+        );
 
         return Response.json({
           success: true,
@@ -22,7 +28,7 @@ export default {
       } catch (error) {
         return Response.json({
           success: false,
-          message: "Data JSON tidak valid"
+          message: "Gagal menyimpan donasi"
         }, { status: 400 });
       }
     }
